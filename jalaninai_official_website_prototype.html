@@ -1,0 +1,1441 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A1F7A">
+    <meta name="application-name" content="JalaninAI">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="JalaninAI">
+    <title>JalaninAI — Explore • Learn • Grow with AI</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Three.js for Subtle Interactive 3D Background -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <!-- Brand Identity Design Tokens -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        jalanin: {
+                            blue: '#0066FF',
+                            deep: '#0A1F7A',
+                            navy: '#050814',
+                            purple: '#7A3BFF',
+                            cyan: '#00E6FF',
+                            light: '#F8FAFF'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --ai-blue: #0066FF;
+            --deep-blue: #0A1F7A;
+            --tech-purple: #7A3BFF;
+            --cyan-glow: #00E6FF;
+            --light-neutral: #F8FAFF;
+            --bg-dark: #050814;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--light-neutral);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 3D Interactive Background Canvas */
+        #bg-3d-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* Ambient Background Curves & Gradients */
+        .ambient-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .ambient-orb {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(110px);
+            opacity: 0.35;
+        }
+
+        .orb-blue {
+            width: 48vw;
+            height: 48vw;
+            max-width: 640px;
+            max-height: 640px;
+            top: -12%;
+            left: -8%;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.55) 0%, rgba(10, 31, 122, 0.05) 70%);
+        }
+
+        .orb-purple {
+            width: 44vw;
+            height: 44vw;
+            max-width: 580px;
+            max-height: 580px;
+            bottom: -10%;
+            right: -6%;
+            background: radial-gradient(circle, rgba(122, 59, 255, 0.45) 0%, rgba(10, 31, 122, 0.05) 70%);
+        }
+
+        .orb-cyan {
+            width: 30vw;
+            height: 30vw;
+            max-width: 400px;
+            max-height: 400px;
+            top: 38%;
+            right: 22%;
+            background: radial-gradient(circle, rgba(0, 230, 255, 0.18) 0%, transparent 70%);
+        }
+
+        /* Apple-Inspired Liquid Glass & Translucent Surfaces */
+        .nav-glass {
+            background: rgba(8, 13, 34, 0.62);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+        }
+
+        .glass-card,
+        .liquid-glass {
+            background: linear-gradient(155deg, rgba(16, 25, 58, 0.42) 0%, rgba(8, 13, 32, 0.52) 100%);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+            transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(0, 230, 255, 0.35);
+            box-shadow: 0 20px 44px -14px rgba(0, 102, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .ref-glass-card {
+            background: linear-gradient(165deg, rgba(22, 34, 78, 0.44) 0%, rgba(9, 14, 36, 0.56) 100%);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            box-shadow: 0 20px 45px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .ref-glass-card:hover {
+            border-color: rgba(0, 230, 255, 0.42);
+            box-shadow: 0 24px 50px -16px rgba(0, 102, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+
+        /* Brand Gradient Text & Buttons */
+        .brand-gradient-text {
+            background: linear-gradient(95deg, #00E6FF 0%, #0066FF 52%, #7A3BFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .btn-primary-gradient {
+            background: linear-gradient(135deg, #0066FF 0%, #7A3BFF 100%);
+            box-shadow: 0 8px 24px -6px rgba(0, 102, 255, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            transition: all 0.25s ease;
+        }
+
+        .btn-primary-gradient:hover {
+            filter: brightness(1.08);
+            box-shadow: 0 12px 28px -6px rgba(0, 230, 255, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-glass-pill {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: all 0.25s ease;
+        }
+
+        .btn-glass-pill:hover {
+            background: rgba(0, 230, 255, 0.12);
+            border-color: rgba(0, 230, 255, 0.42);
+            color: #FFFFFF;
+        }
+
+        /* Flowing Brand Ribbon SVG Accent */
+        .ribbon-curve {
+            stroke-dasharray: 1000;
+            opacity: 0.45;
+        }
+
+        /* Navigation Active State */
+        .nav-link {
+            color: rgba(248, 250, 255, 0.72);
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-link.active {
+            color: #00E6FF;
+            background: rgba(0, 230, 255, 0.09);
+            border: 1px solid rgba(0, 230, 255, 0.22);
+        }
+
+        /* Page Transitions */
+        .page-section {
+            display: none;
+            animation: fadeSlideIn 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .page-section.active {
+            display: block;
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mobile Performance & Reduced Motion Optimization */
+        @media (max-width: 768px) {
+            .glass-card,
+            .liquid-glass,
+            .ref-glass-card,
+            .nav-glass {
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .page-section,
+            .glass-card,
+            .ref-glass-card,
+            .btn-primary-gradient {
+                animation: none !important;
+                transition: none !important;
+                transform: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-jalanin-cyan/30 selection:text-white">
+
+    <!-- Ambient Brand Gradients & Curves -->
+    <div class="ambient-canvas" aria-hidden="true">
+        <div class="ambient-orb orb-blue"></div>
+        <div class="ambient-orb orb-purple"></div>
+        <div class="ambient-orb orb-cyan"></div>
+        <svg class="absolute inset-0 w-full h-full opacity-25" viewBox="0 0 1440 900" fill="none" preserveAspectRatio="none">
+            <path class="ribbon-curve" d="M-120 220 C 320 40, 620 460, 1560 180" stroke="url(#ribbonGrad1)" stroke-width="2" />
+            <path class="ribbon-curve" d="M-100 680 C 440 820, 920 420, 1540 660" stroke="url(#ribbonGrad2)" stroke-width="1.5" />
+            <defs>
+                <linearGradient id="ribbonGrad1" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00E6FF" stop-opacity="0" />
+                    <stop offset="45%" stop-color="#0066FF" stop-opacity="0.8" />
+                    <stop offset="80%" stop-color="#7A3BFF" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#7A3BFF" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="ribbonGrad2" x1="0" y1="0" x2="1440" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#7A3BFF" stop-opacity="0" />
+                    <stop offset="50%" stop-color="#00E6FF" stop-opacity="0.6" />
+                    <stop offset="100%" stop-color="#0066FF" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+        </svg>
+    </div>
+
+    <!-- Interactive 3D Geometric Background Canvas -->
+    <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+    <!-- Floating Liquid Glass Navigation Bar -->
+    <header class="sticky top-0 z-40 px-4 sm:px-6 lg:px-8 pt-4">
+        <nav class="nav-glass max-w-7xl mx-auto rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4" aria-label="Main Navigation">
+            <!-- Original Logo Slot (Configurable Image URL with Honest Fallback) -->
+            <button type="button" onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group shrink-0" aria-label="JalaninAI Home">
+                <img
+                    data-brand-logo
+                    alt="JalaninAI Official Logo"
+                    class="h-10 sm:h-11 w-[150px] sm:w-[185px] object-contain object-left hidden"
+                />
+                <span data-brand-fallback class="inline-flex items-center gap-[10px] font-extrabold text-xl sm:text-2xl tracking-tight text-white">
+                    <img
+                        src="https://github.com/Evanchris-design/aset-logo/blob/main/Logo%20Pita%20Neon%20Biru%20dan%20Ungu.png?raw=true"
+                        alt="Ikon Logo JalaninAI"
+                        class="h-[28px] w-auto object-contain shrink-0"
+                    />
+                    <span>Jalanin<span class="brand-gradient-text">AI</span></span>
+                </span>
+            </button>
+
+            <!-- Desktop Links -->
+            <div class="hidden lg:flex items-center gap-1.5">
+                <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link active px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">Home</button>
+                <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">About Us</button>
+                <button type="button" onclick="navigateTo('services')" data-nav="services" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">AI Services</button>
+                <button type="button" onclick="navigateTo('education')" data-nav="education" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">AI Education</button>
+                <button type="button" onclick="navigateTo('events')" data-nav="events" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">Events</button>
+                <button type="button" onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">Portfolio</button>
+                <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link px-3.5 py-2 rounded-full text-sm font-medium border border-transparent">Contact</button>
+            </div>
+
+            <!-- Desktop CTA & Mobile Hamburger -->
+            <div class="flex items-center gap-2.5">
+                <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20dan%20edukasi%20AI" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 btn-primary-gradient text-white text-sm font-semibold px-4 py-2.5 rounded-full">
+                    <span>Konsultasi</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+                <button type="button" id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl btn-glass-pill text-white" aria-label="Buka Menu Navigasi" aria-expanded="false">
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Mobile Slide-down Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden nav-glass max-w-7xl mx-auto mt-2 rounded-2xl p-4 space-y-1.5">
+            <div class="pb-3 mb-2 border-b border-white/10 flex items-center justify-between">
+                <img
+                    data-brand-logo
+                    alt="JalaninAI Official Logo"
+                    class="h-9 w-[150px] object-contain object-left hidden"
+                />
+                <span data-brand-fallback class="font-extrabold text-lg tracking-tight text-white">
+                    Jalanin<span class="brand-gradient-text">AI</span>
+                </span>
+                <span class="text-xs text-slate-400">Explore • Learn • Grow with AI</span>
+            </div>
+            <button type="button" onclick="navigateTo('home')" data-nav="home" class="nav-link active w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">Home</button>
+            <button type="button" onclick="navigateTo('about')" data-nav="about" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">About Us</button>
+            <button type="button" onclick="navigateTo('services')" data-nav="services" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">AI Services</button>
+            <button type="button" onclick="navigateTo('education')" data-nav="education" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">AI Education</button>
+            <button type="button" onclick="navigateTo('events')" data-nav="events" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">Events & Collaboration</button>
+            <button type="button" onclick="navigateTo('portfolio')" data-nav="portfolio" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">Portfolio</button>
+            <button type="button" onclick="navigateTo('contact')" data-nav="contact" class="nav-link w-full text-left px-4 py-3 rounded-xl text-sm font-medium block">Contact</button>
+            <div class="pt-2">
+                <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI,%20saya%20ingin%20konsultasi%20mengenai%20layanan%20dan%20edukasi%20AI" target="_blank" rel="noopener noreferrer" class="w-full btn-primary-gradient text-white text-sm font-semibold py-3 rounded-xl flex items-center justify-center gap-2">
+                    <span>Konsultasi via WhatsApp</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Multi-Page Content Container -->
+    <main class="relative z-10 flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+
+        <!-- =========================================================
+             1. HOME PAGE (Concise, Brand-First, Progressive Disclosure)
+             ========================================================= -->
+        <section id="page-home" class="page-section active space-y-16 sm:space-y-24">
+            
+            <!-- Dedicated Top Intro & Logo Space -->
+            <div class="pt-4 sm:pt-8 pb-2 flex flex-col items-center text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full btn-glass-pill text-xs font-semibold tracking-wider uppercase text-jalanin-cyan mb-6">
+                    <span class="w-2 h-2 rounded-full bg-jalanin-cyan"></span>
+                    <span>Official AI Services & Education Partner</span>
+                </div>
+
+                <!-- Prominent Brand Logo / Wordmark Presentation -->
+                <div class="mb-4 flex flex-col items-center justify-center">
+                    <img
+                        data-brand-logo
+                        alt="JalaninAI Official Logo"
+                        class="h-16 sm:h-24 w-auto max-w-[280px] sm:max-w-[360px] object-contain hidden"
+                    />
+                    <div data-brand-fallback class="flex flex-col items-center justify-center">
+                        <img
+                            src="https://github.com/Evanchris-design/aset-logo/blob/main/Logo%20Pita%20Neon%20Biru%20dan%20Ungu.png?raw=true"
+                            alt="Ikon Logo Resmi JalaninAI"
+                            class="h-[72px] w-auto object-contain mx-auto mb-3 drop-shadow-[0_0_18px_rgba(0,230,255,0.45)]"
+                        />
+                        <h1 class="text-5xl sm:text-7xl font-extrabold tracking-tight text-white">
+                            Jalanin<span class="brand-gradient-text">AI</span>
+                        </h1>
+                    </div>
+                </div>
+                <p class="text-sm sm:text-base font-semibold tracking-[0.2em] uppercase text-slate-300">
+                    Explore • Learn • Grow with AI
+                </p>
+            </div>
+
+            <!-- Main Hero Glass Card -->
+            <div class="glass-card rounded-3xl p-7 sm:p-12 lg:p-14 text-center max-w-4xl mx-auto relative overflow-hidden">
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-jalanin-blue/25 blur-3xl pointer-events-none"></div>
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-5">
+                    Turn AI Possibilities Into Real Solutions.
+                </h2>
+                <p class="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed mb-8">
+                    JalaninAI menghadirkan solusi kreatif dan edukasi AI untuk membantu individu, bisnis, kreator, dan profesional berkembang di era kecerdasan buatan.
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                    <button type="button" onclick="navigateTo('services')" class="w-full sm:w-auto btn-primary-gradient text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <span>Explore Our Services</span>
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </button>
+                    <button type="button" onclick="navigateTo('education')" class="w-full sm:w-auto btn-glass-pill text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <span>Discover AI Education</span>
+                        <i data-lucide="graduation-cap" class="w-4 h-4 text-jalanin-cyan"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Horizontal Row: Brand Identity Tagline + Two Primary Business Divisions -->
+            <div class="space-y-6">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Ekosistem JalaninAI</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Dua Pilar Utama & Identitas Kami</h3>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Card 1: Brand Tagline & Identity -->
+                    <div class="ref-glass-card rounded-3xl p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 flex items-center justify-center text-jalanin-cyan mb-5">
+                                <i data-lucide="compass" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-jalanin-cyan border border-white/10 mb-3">
+                                Brand Philosophy
+                            </span>
+                            <h4 class="text-xl font-bold text-white mb-2">Explore • Learn • Grow with AI</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Pendekatan visioner, praktis, dan mudah dipahami agar teknologi AI terasa dekat dan relevan bagi pemula maupun profesional.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/10">
+                            <button type="button" onclick="navigateTo('about')" class="w-full btn-glass-pill py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Learn More About Us</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Division A — AI Services -->
+                    <div class="ref-glass-card rounded-3xl p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-jalanin-blue/15 border border-jalanin-blue/40 flex items-center justify-center text-jalanin-cyan mb-5">
+                                <i data-lucide="layers" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-blue-300 border border-white/10 mb-3">
+                                Business Division 01
+                            </span>
+                            <h4 class="text-xl font-bold text-white mb-2">AI Services</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Solusi kreatif dan bisnis berbasis AI: desain logo & visual, produksi konten kreatif, serta optimasi alur kerja digital.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/10">
+                            <button type="button" onclick="navigateTo('services')" class="w-full btn-glass-pill py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Explore Our Services</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Division B — AI Education -->
+                    <div class="ref-glass-card rounded-3xl p-7 flex flex-col justify-between text-center">
+                        <div>
+                            <div class="w-14 h-14 mx-auto rounded-full bg-jalanin-purple/15 border border-jalanin-purple/40 flex items-center justify-center text-purple-300 mb-5">
+                                <i data-lucide="book-open" class="w-6 h-6"></i>
+                            </div>
+                            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-white/5 text-purple-300 border border-white/10 mb-3">
+                                Business Division 02
+                            </span>
+                            <h4 class="text-xl font-bold text-white mb-2">AI Education</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">
+                                Program workshop, pelatihan praktis Generative AI, serta kolaborasi edukasi untuk sekolah, kampus, komunitas, dan organisasi.
+                            </p>
+                        </div>
+                        <div class="pt-6 mt-6 border-t border-white/10">
+                            <button type="button" onclick="navigateTo('education')" class="w-full btn-glass-pill py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Discover AI Education</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Featured Services Preview (Concise Selection) -->
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">AI Services</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Layanan Pilihan</h3>
+                    </div>
+                    <button type="button" onclick="navigateTo('services')" class="btn-glass-pill px-5 py-2.5 rounded-full text-sm font-semibold text-white inline-flex items-center gap-2 self-start sm:self-auto">
+                        <span>Lihat Semua Layanan</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="home-featured-services" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- Upcoming Events Preview (Concise Sample Preview) -->
+            <div class="space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Events & Collaboration</span>
+                        <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Agenda & Kegiatan</h3>
+                    </div>
+                    <button type="button" onclick="navigateTo('events')" class="btn-glass-pill px-5 py-2.5 rounded-full text-sm font-semibold text-white inline-flex items-center gap-2 self-start sm:self-auto">
+                        <span>View All Events</span>
+                        <i data-lucide="calendar" class="w-4 h-4"></i>
+                    </button>
+                </div>
+                <div id="home-events-preview" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Concise Contact CTA -->
+            <div class="glass-card rounded-3xl p-8 sm:p-12 flex flex-col items-center text-center gap-6">
+                <div class="max-w-2xl mx-auto">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mb-2">Siap Memulai Langkah Bersama AI?</h3>
+                    <p class="text-sm sm:text-base text-slate-300">
+                        Diskusikan kebutuhan layanan kreatif atau rencana kolaborasi edukasi AI bersama tim JalaninAI.
+                    </p>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full">
+                    <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI!%20Saya%20tertarik%20dan%20ingin%20bertanya%20lebih%20lanjut%20mengenai%20layanan%20dan%20program%20edukasi%20JalaninAI" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-primary-gradient text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2.5">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" class="shrink-0" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                        <span>Hubungi Kami</span>
+                    </a>
+                    <button type="button" onclick="navigateTo('contact')" class="w-full sm:w-auto btn-glass-pill text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2">
+                        <span>Halaman Kontak</span>
+                    </button>
+                </div>
+
+                <!-- Thin Divider & Centered Social Pills -->
+                <div class="w-full max-w-2xl pt-6 border-t border-white/10 flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI!%20Saya%20ingin%20bertanya%20tentang%20JalaninAI" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(37,211,102,0.28)]">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#25D366" class="shrink-0" aria-hidden="true"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.978-1.418A9.955 9.955 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+                        <span>085328515304</span>
+                    </a>
+                    <a href="https://instagram.com/official.jalanin" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(225,48,108,0.28)]">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#E1306C" class="shrink-0" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>@official.jalanin</span>
+                    </a>
+                    <a href="https://facebook.com/search/top?q=Jalanin%20AI" target="_blank" rel="noopener noreferrer" class="btn-glass-pill px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium text-slate-200 inline-flex items-center gap-2 hover:shadow-[0_0_20px_rgba(24,119,242,0.28)]">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="#1877F2" class="shrink-0" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
+                        <span>Jalanin AI</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             7. CONTACT PAGE
+             ========================================================= -->
+        <section id="page-contact" class="page-section space-y-10">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Contact</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white">Hubungi JalaninAI</h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Silakan hubungi kami untuk pertanyaan seputar layanan kreatif berbasis AI, program pelatihan, maupun peluang kolaborasi institusi.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Official WhatsApp Channel -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="message-circle" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">WhatsApp</h3>
+                        <p class="text-sm text-slate-300">Konsultasi langsung dengan tim JalaninAI.</p>
+                        <p class="text-lg font-bold text-jalanin-cyan">085328515304</p>
+                    </div>
+                    <a href="https://wa.me/6285328515304" target="_blank" rel="noopener noreferrer" class="w-full btn-primary-gradient text-white font-semibold py-3 px-5 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                        <span>Chat WhatsApp</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Official Instagram -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/40 flex items-center justify-center text-purple-300">
+                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Instagram</h3>
+                        <p class="text-sm text-slate-300">Pembaruan edukasi, konten AI, dan informasi kegiatan.</p>
+                        <p class="text-lg font-bold text-jalanin-cyan">@official.jalanin</p>
+                    </div>
+                    <a href="https://instagram.com/official.jalanin" target="_blank" rel="noopener noreferrer" class="w-full btn-glass-pill text-white font-semibold py-3 px-5 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                        <span>Kunjungi Instagram</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Official Facebook -->
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/40 flex items-center justify-center text-blue-300">
+                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-white">Facebook</h3>
+                        <p class="text-sm text-slate-300">Komunitas dan informasi resmi JalaninAI.</p>
+                        <p class="text-lg font-bold text-jalanin-cyan">Jalanin AI</p>
+                    </div>
+                    <a href="https://facebook.com/search/top?q=Jalanin%20AI" target="_blank" rel="noopener noreferrer" class="w-full btn-glass-pill text-white font-semibold py-3 px-5 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                        <span>Kunjungi Facebook</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 border-t border-white/10 bg-[#040711]/80 backdrop-blur-md mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+                <div class="md:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <img
+                            data-brand-logo
+                            alt="JalaninAI Official Logo"
+                            class="h-10 w-[175px] object-contain object-left hidden"
+                        />
+                        <span data-brand-fallback class="inline-flex items-center gap-[10px] font-extrabold text-2xl tracking-tight text-white">
+                            <img
+                                src="https://github.com/Evanchris-design/aset-logo/blob/main/Logo%20Pita%20Neon%20Biru%20dan%20Ungu.png?raw=true"
+                                alt="Ikon Logo JalaninAI"
+                                class="h-[28px] w-auto object-contain shrink-0"
+                            />
+                            <span>Jalanin<span class="brand-gradient-text">AI</span></span>
+                        </span>
+                    </div>
+                    <p class="text-sm font-semibold text-jalanin-cyan">Explore • Learn • Grow with AI</p>
+                    <p class="text-sm text-slate-400 max-w-md leading-relaxed">
+                        Solusi kreatif berbasis kecerdasan buatan dan program edukasi AI praktis untuk individu, bisnis, kreator, dan institusi pendidikan.
+                    </p>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2 text-sm text-slate-400">
+                        <li><button type="button" onclick="navigateTo('home')" class="hover:text-jalanin-cyan transition-colors">Home</button></li>
+                        <li><button type="button" onclick="navigateTo('about')" class="hover:text-jalanin-cyan transition-colors">About Us</button></li>
+                        <li><button type="button" onclick="navigateTo('services')" class="hover:text-jalanin-cyan transition-colors">AI Services</button></li>
+                        <li><button type="button" onclick="navigateTo('education')" class="hover:text-jalanin-cyan transition-colors">AI Education</button></li>
+                    </ul>
+                </div>
+
+                <div class="space-y-3">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider">Kontak & Media Sosial</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-400">
+                        <li>
+                            <a href="https://wa.me/6285328515304" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-jalanin-cyan transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+                                <span>WhatsApp: 085328515304</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://instagram.com/official.jalanin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-jalanin-cyan transition-colors">
+                                <i data-lucide="instagram" class="w-4 h-4 text-purple-300 shrink-0"></i>
+                                <span>@official.jalanin</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://facebook.com/search/top?q=Jalanin%20AI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-jalanin-cyan transition-colors">
+                                <i data-lucide="facebook" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                                <span>Jalanin AI</span>
+                            </a>
+                        </li>
+                        <li class="pt-1"><button type="button" onclick="navigateTo('contact')" class="hover:text-jalanin-cyan transition-colors text-xs">Halaman Kontak Lengkap &rarr;</button></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+                <p>&copy; <span id="current-year"></span> JalaninAI. All rights reserved.</p>
+                <p>Explore • Learn • Grow with AI</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================
+         REUSABLE DETAIL MODAL (Service & Event Details)
+         ========================================================= -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="glass-card rounded-3xl max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto border border-white/15">
+            <button type="button" onclick="closeModal()" class="absolute top-5 right-5 p-2 rounded-full btn-glass-pill text-slate-300 hover:text-white" aria-label="Tutup Detail">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            <div id="modal-body" class="space-y-5"></div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FLOATING WHATSAPP CONSULTATION WIDGET (Closed by Default)
+         ========================================================= -->
+    <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end">
+        <!-- Liquid Glass Consultation Panel -->
+        <div id="wa-panel" class="hidden mb-3 w-[calc(100vw-2.5rem)] max-w-sm liquid-glass rounded-3xl p-5 border border-white/15 shadow-2xl">
+            <div class="flex items-start justify-between gap-3 pb-3.5 border-b border-white/10">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-jalanin-cyan">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span>JalaninAI Consultation</span>
+                    </span>
+                    <h4 class="text-base font-bold text-white mt-1">Halo! Ada yang bisa JalaninAI bantu?</h4>
+                </div>
+                <button type="button" onclick="toggleWaWidget(false)" class="p-1.5 rounded-full hover:bg-white/10 text-slate-300" aria-label="Tutup Panel WhatsApp">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="py-3.5 space-y-2.5">
+                <p class="text-xs text-slate-300">Pilih topik konsultasi (opsional):</p>
+                <div id="wa-topics-list" class="grid grid-cols-1 gap-2 max-h-48 overflow-y-auto pr-1"></div>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row gap-2">
+                <button type="button" onclick="submitWaConsultation(true)" class="flex-1 btn-primary-gradient text-white text-xs font-semibold py-3 px-4 rounded-full inline-flex items-center justify-center gap-1.5">
+                    <span>Chat via WhatsApp</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+                <a href="https://wa.me/6285328515304" target="_blank" rel="noopener noreferrer" class="btn-glass-pill text-white text-xs font-semibold py-3 px-4 rounded-full inline-flex items-center justify-center">
+                    <span>Langsung Chat</span>
+                </a>
+            </div>
+            <p class="text-[11px] text-slate-400 mt-2.5 text-center">
+                Nomor Resmi: <span class="text-slate-200 font-medium">085328515304</span>
+            </p>
+        </div>
+
+        <!-- Floating WhatsApp Trigger Button -->
+        <div class="flex items-center gap-2">
+            <button type="button" onclick="toggleWaWidget()" aria-label="Pilih Topik Konsultasi WhatsApp" class="btn-glass-pill text-white text-xs font-semibold px-3.5 py-3 rounded-full shadow-lg hover:border-jalanin-cyan/50">
+                Topik
+            </button>
+            <a href="https://wa.me/6285328515304" target="_blank" rel="noopener noreferrer" aria-label="Chat WhatsApp JalaninAI 085328515304" class="group flex items-center gap-2.5 bg-gradient-to-r from-[#0066FF] via-[#25D366] to-[#1ebe5d] text-white font-semibold px-4 py-3.5 rounded-full border border-jalanin-cyan/40 shadow-[0_0_24px_rgba(0,230,255,0.35)] transition-all duration-200 hover:scale-[1.03] hover:shadow-[0_0_30px_rgba(0,230,255,0.55)]">
+                <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.79h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.89 7c0 5.46-4.44 9.88-9.88 9.88zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+                </svg>
+                <span class="hidden sm:inline text-sm">WhatsApp</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         CENTRALIZED CONFIGURATION & CMS-READY CONTENT DATA
+         ========================================================= -->
+    <script>
+        /**
+         * Centralized Configuration
+         * Replace `logoUrl` with a direct public URL when deploying to production.
+         */
+        const SITE_CONFIG = {
+            brandName: "JalaninAI",
+            tagline: "Explore • Learn • Grow with AI",
+            logoUrl: "", // Set to your direct public logo URL (e.g., https://cdn.example.com/jalaninai-logo.png)
+            whatsapp: {
+                display: "085328515304",
+                international: "6285328515304",
+                baseUrl: "https://wa.me/6285328515304",
+                defaultMessage: "Halo JalaninAI, saya ingin konsultasi mengenai layanan dan edukasi AI",
+                topics: [
+                    "Logo & Branding",
+                    "Creative Content",
+                    "AI Optimization",
+                    "Kelas & Pelatihan AI",
+                    "Event & Kolaborasi",
+                    "Konsultasi Lainnya"
+                ]
+            }
+        };
+
+        /**
+         * CMS-Ready Content Architecture (Future Sanity CMS Schema Mapping)
+         */
+        const CMS_DATA = {
+            services: [
+                {
+                    id: "srv-logo-visual",
+                    icon: "pen-tool",
+                    category: "Visual Identity",
+                    title: "AI-Assisted Logo & Visual Design",
+                    shortDesc: "Perancangan identitas visual dan konsep logo modern dengan eksplorasi kreatif berbantuan AI.",
+                    details: "Membantu pelaku usaha, kreator, maupun inisiatif baru merumuskan identitas visual yang selaras dengan karakter merek melalui kombinasi arahan desain manusia dan eksplorasi berbasis AI.",
+                    deliverables: [
+                        "Eksplorasi konsep visual & arah gaya merek",
+                        "Penyusunan palet warna dan tipografi selaras",
+                        "Aset visual siap pakai untuk kebutuhan digital"
+                    ],
+                    waTopic: "Logo & Branding"
+                },
+                {
+                    id: "srv-creative-content",
+                    icon: "clapperboard",
+                    category: "Content Production",
+                    title: "Creative Content Production",
+                    shortDesc: "Produksi aset konten visual dan materi komunikasi digital yang menarik dan konsisten.",
+                    details: "Mendukung kebutuhan produksi konten untuk media sosial, kampanye edukasi, dan materi presentasi bisnis secara lebih efisien tanpa mengorbankan kualitas estetika.",
+                    deliverables: [
+                        "Konsep visual konten & narasi kreatif",
+                        "Aset grafis dan materi kampanye digital",
+                        "Penyesuaian gaya komunikasi sesuai target audiens"
+                    ],
+                    waTopic: "Creative Content"
+                },
+                {
+                    id: "srv-ai-optimization",
+                    icon: "cpu",
+                    category: "Workflow & Productivity",
+                    title: "AI-Powered Optimization",
+                    shortDesc: "Optimalisasi alur kerja kreatif dan operasional harian menggunakan perangkat AI yang tepat.",
+                    details: "Pendampingan dalam memilih dan menerapkan alur kerja berbasis AI untuk mempercepat riset, penyusunan materi, serta efisiensi tim kecil maupun bisnis berkembang.",
+                    deliverables: [
+                        "Pemetaan kebutuhan alur kerja berbasis AI",
+                        "Rekomendasi perangkat dan panduan penggunaan praktis",
+                        "Penyusunan template prompt terstruktur"
+                    ],
+                    waTopic: "AI Optimization"
+                },
+                {
+                    id: "srv-custom-solutions",
+                    icon: "sparkles",
+                    category: "Tailored Solutions",
+                    title: "Other AI Solutions & Services",
+                    shortDesc: "Eksplorasi solusi berbasis kecerdasan buatan yang disesuaikan dengan kebutuhan spesifik Anda.",
+                    details: "Konsultasi terbuka untuk kebutuhan proyek khusus yang memadukan kreativitas, komunikasi digital, dan pemanfaatan perangkat AI modern.",
+                    deliverables: [
+                        "Sesi diskusi pemetaan kebutuhan proyek",
+                        "Perancangan solusi berbasis kebutuhan nyata",
+                        "Dukungan implementasi bertahap"
+                    ],
+                    waTopic: "Konsultasi Lainnya"
+                }
+            ],
+            educationPrograms: [
+                {
+                    id: "edu-workshop",
+                    icon: "laptop",
+                    badge: "Practical Session",
+                    title: "AI Workshops",
+                    desc: "Sesi praktik terarah untuk mengenal dan menggunakan perangkat AI dalam pekerjaan kreatif maupun produktivitas harian.",
+                    audience: "Umum, Kreator, Pelaku Usaha, Profesional"
+                },
+                {
+                    id: "edu-practical-training",
+                    icon: "layers",
+                    badge: "Hands-On Training",
+                    title: "Practical AI Training",
+                    desc: "Pelatihan bertahap dari pemahaman dasar hingga penerapan studi kasus nyata yang ramah bagi pemula.",
+                    audience: "Tim Kerja, Mahasiswa, Profesional"
+                },
+                {
+                    id: "edu-genai",
+                    icon: "brain-circuit",
+                    badge: "Core Literacy",
+                    title: "Generative AI Education",
+                    desc: "Pemahaman menyeluruh mengenai cara kerja Generative AI, teknik prompting yang efektif, serta etika penggunaannya.",
+                    audience: "Pelajar, Mahasiswa, Masyarakat Umum"
+                },
+                {
+                    id: "edu-collaboration",
+                    icon: "building-2",
+                    badge: "Partnership",
+                    title: "Institutional & Community Programs",
+                    desc: "Program kolaborasi edukasi AI yang dirancang bersama sekolah, universitas, komunitas, dan organisasi.",
+                    audience: "Sekolah, Kampus, Komunitas, Organisasi"
+                }
+            ],
+            events: [
+                {
+                    id: "evt-sample-01",
+                    isSample: true,
+                    title: "[Sample] Pengenalan Praktis Generative AI untuk Pemula",
+                    date: "Jadwal Diumumkan Segera (Sample)",
+                    format: "Online Interactive Session",
+                    pricing: "Gratis (Free)",
+                    status: "Segera Dibuka",
+                    organizer: "JalaninAI Education Team",
+                    partners: "Terbuka untuk Kolaborasi Komunitas",
+                    deadline: "Menyesuaikan jadwal resmi",
+                    tallyPlaceholder: "https://tally.so (Integrasi Formulir Pendaftaran Fase 2)",
+                    description: "Contoh tampilan detail agenda edukasi JalaninAI. Sesi ini dirancang untuk memperkenalkan dasar penggunaan Generative AI secara praktis bagi peserta yang baru memulai."
+                },
+                {
+                    id: "evt-sample-02",
+                    isSample: true,
+                    title: "[Sample] Workshop Optimasi Konten Kreatif dengan AI",
+                    date: "Jadwal Diumumkan Segera (Sample)",
+                    format: "Hybrid / Workshop",
+                    pricing: "Berbayar (Paid)",
+                    status: "Segera Dibuka",
+                    organizer: "JalaninAI",
+                    partners: "Mitra Kolaborasi (Dikelola via CMS)",
+                    deadline: "Menyesuaikan jadwal resmi",
+                    tallyPlaceholder: "https://tally.so (Integrasi Formulir Pendaftaran Fase 2)",
+                    description: "Contoh tampilan detail workshop praktis bagi kreator dan pelaku usaha untuk menyusun alur produksi konten visual dan ideasi secara lebih terstruktur."
+                }
+            ]
+        };
+
+        /* =========================================================
+           LOGO INITIALIZATION (Safe Image Check + Honest Fallback)
+           ========================================================= */
+        function initBrandLogo() {
+            const logoImgs = document.querySelectorAll('[data-brand-logo]');
+            const fallbacks = document.querySelectorAll('[data-brand-fallback]');
+
+            if (!SITE_CONFIG.logoUrl) {
+                logoImgs.forEach(img => img.classList.add('hidden'));
+                fallbacks.forEach(fb => fb.classList.remove('hidden'));
+                return;
+            }
+
+            logoImgs.forEach((img, idx) => {
+                const fb = fallbacks[idx];
+                img.onload = () => {
+                    img.classList.remove('hidden');
+                    if (fb) fb.classList.add('hidden');
+                };
+                img.onerror = () => {
+                    img.classList.add('hidden');
+                    if (fb) fb.classList.remove('hidden');
+                };
+                img.src = SITE_CONFIG.logoUrl;
+            });
+        }
+
+        /* =========================================================
+           MULTI-PAGE NAVIGATION & MOBILE MENU
+           ========================================================= */
+        function navigateTo(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+            }
+
+            document.querySelectorAll('[data-nav]').forEach(btn => {
+                if (btn.getAttribute('data-nav') === pageId) {
+                    btn.classList.add('active');
+                } else {
+                    btn.classList.remove('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+                if (mobileBtn) mobileBtn.setAttribute('aria-expanded', 'false');
+            }
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const btn = document.getElementById('mobile-menu-btn');
+            if (!menu) return;
+            const isHidden = menu.classList.toggle('hidden');
+            if (btn) btn.setAttribute('aria-expanded', String(!isHidden));
+        }
+
+        /* =========================================================
+           RENDER DYNAMIC CMS-READY CARDS
+           ========================================================= */
+        function renderContent() {
+            // 1. Home Featured Services (3 cards)
+            const homeServicesEl = document.getElementById('home-featured-services');
+            if (homeServicesEl) {
+                homeServicesEl.innerHTML = CMS_DATA.services.slice(0, 3).map(srv => `
+                    <div class="glass-card rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="w-11 h-11 rounded-2xl bg-jalanin-cyan/10 border border-jalanin-cyan/25 flex items-center justify-center text-jalanin-cyan">
+                                <i data-lucide="${srv.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="inline-block text-[11px] font-semibold uppercase tracking-wider text-slate-400">${srv.category}</span>
+                            <h4 class="text-lg font-bold text-white">${srv.title}</h4>
+                            <p class="text-sm text-slate-300 leading-relaxed">${srv.shortDesc}</p>
+                        </div>
+                        <button type="button" onclick="openServiceDetail('${srv.id}')" class="btn-glass-pill w-full py-2.5 px-4 rounded-full text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5">
+                            <span>Detail Layanan</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            // 2. Full AI Services Catalog
+            const servicesCatalogEl = document.getElementById('services-catalog-grid');
+            if (servicesCatalogEl) {
+                servicesCatalogEl.innerHTML = CMS_DATA.services.map(srv => `
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-3">
+                                <div class="w-12 h-12 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/35 flex items-center justify-center text-jalanin-cyan">
+                                    <i data-lucide="${srv.icon}" class="w-6 h-6"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${srv.category}</span>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">${srv.title}</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">${srv.details}</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
+                            <button type="button" onclick="openServiceDetail('${srv.id}')" class="btn-glass-pill flex-1 py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Lihat Rincian</span>
+                            </button>
+                            <button type="button" onclick="openWhatsAppTopic('${srv.waTopic}')" class="btn-primary-gradient flex-1 py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Konsultasi</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 3. AI Education Programs
+            const eduEl = document.getElementById('education-programs-grid');
+            if (eduEl) {
+                eduEl.innerHTML = CMS_DATA.educationPrograms.map(prog => `
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <div class="w-11 h-11 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/35 flex items-center justify-center text-purple-300">
+                                    <i data-lucide="${prog.icon}" class="w-5 h-5"></i>
+                                </div>
+                                <span class="text-xs font-semibold px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/25 text-jalanin-cyan">${prog.badge}</span>
+                            </div>
+                            <h3 class="text-xl font-bold text-white">${prog.title}</h3>
+                            <p class="text-sm text-slate-300 leading-relaxed">${prog.desc}</p>
+                        </div>
+                        <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs text-slate-400">
+                            <span>Target: <strong class="text-slate-200">${prog.audience}</strong></span>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // 4. Events (Home Preview + Full Events Page)
+            const renderEventCard = (evt) => `
+                <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${evt.pricing}</span>
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${evt.status}</span>
+                        </div>
+                        <h4 class="text-xl font-bold text-white">${evt.title}</h4>
+                        <div class="space-y-1.5 text-xs sm:text-sm text-slate-300 pt-1">
+                            <p class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-jalanin-cyan shrink-0"></i><span>${evt.date}</span></p>
+                            <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-jalanin-cyan shrink-0"></i><span>${evt.format}</span></p>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/10">
+                        <button type="button" onclick="openEventDetail('${evt.id}')" class="btn-glass-pill w-full py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                            <span>View Details</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+
+            const homeEventsEl = document.getElementById('home-events-preview');
+            if (homeEventsEl) {
+                homeEventsEl.innerHTML = CMS_DATA.events.map(renderEventCard).join('');
+            }
+
+            const eventsListingEl = document.getElementById('events-listing-grid');
+            if (eventsListingEl) {
+                eventsListingEl.innerHTML = CMS_DATA.events.map(renderEventCard).join('');
+            }
+
+            // 5. WhatsApp Topics Checkboxes
+            const waTopicsEl = document.getElementById('wa-topics-list');
+            if (waTopicsEl) {
+                waTopicsEl.innerHTML = SITE_CONFIG.whatsapp.topics.map((topic, idx) => `
+                    <label for="wa-topic-${idx}" class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition-colors">
+                        <input id="wa-topic-${idx}" type="checkbox" value="${topic}" class="wa-topic-checkbox w-4 h-4 rounded accent-[#0066FF] cursor-pointer">
+                        <span class="text-xs font-medium text-slate-200 select-none">${topic}</span>
+                    </label>
+                `).join('');
+            }
+        }
+
+        /* =========================================================
+           REUSABLE DETAIL MODALS (Services & Events)
+           ========================================================= */
+        function openServiceDetail(serviceId) {
+            const srv = CMS_DATA.services.find(s => s.id === serviceId);
+            if (!srv) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="space-y-4">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${srv.category}</span>
+                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white pr-8">${srv.title}</h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${srv.details}</p>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                        <h4 class="text-sm font-bold text-white">Cakupan Layanan:</h4>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                            ${srv.deliverables.map(item => `
+                                <li class="flex items-start gap-2">
+                                    <i data-lucide="check" class="w-4 h-4 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                    <div class="pt-3 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="openWhatsAppTopic('${srv.waTopic}')" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                            <span>Konsultasi Layanan Ini</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                        <button type="button" onclick="closeModal()" class="btn-glass-pill text-white font-semibold py-3 px-6 rounded-full text-sm">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            showModal();
+        }
+
+        function openEventDetail(eventId) {
+            const evt = CMS_DATA.events.find(e => e.id === eventId);
+            if (!evt) return;
+
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center gap-2 pr-8">
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${evt.pricing}</span>
+                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${evt.status}</span>
+                    </div>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white">${evt.title}</h3>
+                    <p class="text-sm text-slate-300 leading-relaxed">${evt.description}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 text-xs sm:text-sm">
+                        <div>
+                            <span class="text-slate-400 block">Jadwal</span>
+                            <strong class="text-white">${evt.date}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Lokasi / Format</span>
+                            <strong class="text-white">${evt.format}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Penyelenggara</span>
+                            <strong class="text-white">${evt.organizer}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Mitra Kolaborasi</span>
+                            <strong class="text-white">${evt.partners}</strong>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <span class="text-slate-400 block">Batas Pendaftaran</span>
+                            <strong class="text-white">${evt.deadline}</strong>
+                        </div>
+                    </div>
+                    <div id="tally-notice" class="p-3.5 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/35 text-xs text-blue-200 leading-relaxed">
+                        <strong>Catatan Integrasi Fase 2:</strong> Pendaftaran event akan terhubung langsung dengan formulir resmi <strong>Tally</strong> saat peluncuran produksi Astro + Sanity CMS.
+                    </div>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <button type="button" onclick="document.getElementById('tally-notice').classList.add('ring-2', 'ring-jalanin-cyan')" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                            <span>Daftar Event (Tally Integration)</span>
+                        </button>
+                        <button type="button" onclick="closeModal()" class="btn-glass-pill text-white font-semibold py-3 px-6 rounded-full text-sm">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            showModal();
+        }
+
+        function showModal() {
+            const modal = document.getElementById('detail-modal');
+            if (!modal) return;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detail-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        /* =========================================================
+           WHATSAPP CONSULTATION HANDLERS
+           ========================================================= */
+        function toggleWaWidget(forceState) {
+            const panel = document.getElementById('wa-panel');
+            if (!panel) return;
+            if (typeof forceState === 'boolean') {
+                panel.classList.toggle('hidden', !forceState);
+            } else {
+                panel.classList.toggle('hidden');
+            }
+        }
+
+        function openWhatsAppUrl(message) {
+            const encoded = encodeURIComponent(message);
+            const url = `${SITE_CONFIG.whatsapp.baseUrl}?text=${encoded}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openWhatsAppGeneral() {
+            openWhatsAppUrl(SITE_CONFIG.whatsapp.defaultMessage);
+        }
+
+        function openWhatsAppTopic(topic) {
+            const msg = `Halo JalaninAI! Saya ingin berkonsultasi mengenai ${topic}. Mohon informasi lebih lanjut. Terima kasih.`;
+            openWhatsAppUrl(msg);
+        }
+
+        function submitWaConsultation(useSelectedTopics) {
+            if (!useSelectedTopics) {
+                openWhatsAppGeneral();
+                return;
+            }
+            const checked = Array.from(document.querySelectorAll('.wa-topic-checkbox:checked')).map(cb => cb.value);
+            if (checked.length === 0) {
+                openWhatsAppGeneral();
+                return;
+            }
+            const formattedTopics = checked.join(', ');
+            const message = `Halo JalaninAI! Saya ingin berkonsultasi mengenai ${formattedTopics}. Mohon informasi lebih lanjut. Terima kasih.`;
+            openWhatsAppUrl(message);
+        }
+
+        /* =========================================================
+           SUBTLE INTERACTIVE 3D GEOMETRIC BACKGROUND (Three.js)
+           ========================================================= */
+        function initInteractive3DBackground() {
+            try {
+                if (!window.THREE) return;
+                if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                const canvas = document.getElementById('bg-3d-canvas');
+                if (!canvas) return;
+
+                const scene = new THREE.Scene();
+                const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+                camera.position.z = window.innerWidth < 768 ? 14 : 11;
+
+                const renderer = new THREE.WebGLRenderer({
+                    canvas: canvas,
+                    alpha: true,
+                    antialias: true
+                });
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+                renderer.setSize(window.innerWidth, window.innerHeight);
+
+                // Subtle Lighting matching JalaninAI Brand Colors
+                const ambientLight = new THREE.AmbientLight(0xffffff, 0.65);
+                scene.add(ambientLight);
+
+                const cyanLight = new THREE.PointLight(0x00E6FF, 1.6, 30);
+                cyanLight.position.set(6, 5, 8);
+                scene.add(cyanLight);
+
+                const purpleLight = new THREE.PointLight(0x7A3BFF, 1.5, 30);
+                purpleLight.position.set(-6, -4, 7);
+                scene.add(purpleLight);
+
+                const blueLight = new THREE.DirectionalLight(0x0066FF, 1.0);
+                blueLight.position.set(0, 6, 5);
+                scene.add(blueLight);
+
+                // Translucent Glass-like Materials
+                const matCyan = new THREE.MeshPhysicalMaterial({
+                    color: 0x00E6FF,
+                    metalness: 0.15,
+                    roughness: 0.25,
+                    transparent: true,
+                    opacity: 0.34,
+                    wireframe: false
+                });
+
+                const matBlue = new THREE.MeshPhysicalMaterial({
+                    color: 0x0066FF,
+                    metalness: 0.2,
+                    roughness: 0.3,
+                    transparent: true,
+                    opacity: 0.36
+                });
+
+                const matPurple = new THREE.MeshPhysicalMaterial({
+                    color: 0x7A3BFF,
+                    metalness: 0.2,
+                    roughness: 0.3,
+                    transparent: true,
+                    opacity: 0.34
+                });
+
+                const wireMat = new THREE.MeshBasicMaterial({
+                    color: 0x00E6FF,
+                    wireframe: true,
+                    transparent: true,
+                    opacity: 0.16
+                });
+
+                const group = new THREE.Group();
+                scene.add(group);
+
+                // Create 4 Minimalist Geometric Objects positioned to stay visible on Mobile & Desktop
+                const objects = [];
+
+                const torusMesh = new THREE.Mesh(new THREE.TorusGeometry(1.15, 0.34, 16, 48), matCyan);
+                torusMesh.add(new THREE.Mesh(new THREE.TorusGeometry(1.18, 0.36, 12, 24), wireMat));
+                group.add(torusMesh);
+                objects.push({ mesh: torusMesh, desktopPos: [-4.2, 2.3, -1], mobilePos: [-1.7, 3.2, -1.5], speed: 0.0025 });
+
+                const octaMesh = new THREE.Mesh(new THREE.OctahedronGeometry(1.15, 0), matPurple);
+                octaMesh.add(new THREE.Mesh(new THREE.OctahedronGeometry(1.2, 0), wireMat));
+                group.add(octaMesh);
+                objects.push({ mesh: octaMesh, desktopPos: [4.3, 1.9, -1.2], mobilePos: [1.8, 2.5, -1.5], speed: -0.0022 });
+
+                const boxMesh = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.35, 1.35), matBlue);
+                boxMesh.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.4, 1.4), wireMat));
+                group.add(boxMesh);
+                objects.push({ mesh: boxMesh, desktopPos: [-3.9, -2.2, -1.5], mobilePos: [-1.6, -2.9, -1.8], speed: 0.002 });
+
+                const dodecaMesh = new THREE.Mesh(new THREE.DodecahedronGeometry(1.05, 0), matCyan);
+                group.add(dodecaMesh);
+                objects.push({ mesh: dodecaMesh, desktopPos: [4.0, -2.3, -1.3], mobilePos: [1.7, -3.1, -1.6], speed: -0.0024 });
+
+                function updateObjectPositions() {
+                    const isMobile = window.innerWidth < 768;
+                    camera.aspect = window.innerWidth / window.innerHeight;
+                    camera.position.z = isMobile ? 14 : 11;
+                    camera.updateProjectionMatrix();
+                    renderer.setSize(window.innerWidth, window.innerHeight);
+
+                    objects.forEach(item => {
+                        const [x, y, z] = isMobile ? item.mobilePos : item.desktopPos;
+                        item.mesh.position.set(x, y, z);
+                        const s = isMobile ? 0.72 : 1.0;
+                        item.mesh.scale.set(s, s, s);
+                    });
+                }
+
+                updateObjectPositions();
+                window.addEventListener('resize', updateObjectPositions);
+
+                // Calm, Smooth Cursor & Touch Parallax
+                let targetX = 0;
+                let targetY = 0;
+                let currentX = 0;
+                let currentY = 0;
+
+                window.addEventListener('mousemove', (e) => {
+                    targetX = (e.clientX / window.innerWidth - 0.5) * 0.65;
+                    targetY = (e.clientY / window.innerHeight - 0.5) * 0.65;
+                }, { passive: true });
+
+                window.addEventListener('touchmove', (e) => {
+                    if (e.touches && e.touches.length > 0) {
+                        targetX = (e.touches[0].clientX / window.innerWidth - 0.5) * 0.5;
+                        targetY = (e.touches[0].clientY / window.innerHeight - 0.5) * 0.5;
+                    }
+                }, { passive: true });
+
+                const clock = new THREE.Clock();
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    const elapsed = clock.getElapsedTime();
+
+                    // Smooth damping interpolation
+                    currentX += (targetX - currentX) * 0.04;
+                    currentY += (targetY - currentY) * 0.04;
+
+                    group.rotation.y = currentX * 0.45;
+                    group.rotation.x = currentY * 0.45;
+
+                    objects.forEach((item, idx) => {
+                        item.mesh.rotation.x += item.speed;
+                        item.mesh.rotation.y += item.speed * 1.2;
+                        item.mesh.position.y += Math.sin(elapsed * 0.8 + idx) * 0.0015;
+                    });
+
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+            } catch (err) {
+                // Gracefully degrade if WebGL is unavailable in the host browser
+                console.warn('3D background skipped:', err);
+            }
+        }
+
+        /* =========================================================
+           BOOT APPLICATION ON DOM READY
+           ========================================================= */
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('current-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            initBrandLogo();
+            renderContent();
+
+            if (window.lucide) {
+                window.lucide.createIcons();
+            }
+
+            // Close detail modal when clicking backdrop
+            const detailModal = document.getElementById('detail-modal');
+            if (detailModal) {
+                detailModal.addEventListener('click', (e) => {
+                    if (e.target === detailModal) closeModal();
+                });
+            }
+
+            initInteractive3DBackground();
+        });
+    </script>
+</body>
+</html>
