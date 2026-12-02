@@ -1,0 +1,17 @@
+{
+  "name": "JalaninAI",
+  "short_name": "JalaninAI",
+  "description": "Explore, Learn, Grow with AI - Official AI Services & Education Partner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#03071E",
+  "theme_color": "#0A1F7A",
+  "icons": [
+    {
+      "src": "https://raw.githubusercontent.com/Evanchris-design/aset-logo/main/Logo%20Pita%20Neon%20Biru%20dan%20Ungu.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
