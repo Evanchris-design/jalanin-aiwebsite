@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="id" class="dark scroll-smooth">
 <head>
+    <link rel="manifest" href="/manifest.json">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#0A1F7A">
@@ -8,6 +9,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="JalaninAI">
+    <link rel="manifest" href="/manifest.json">
     <title>JalaninAI — Explore • Learn • Grow with AI</title>
     
     <!-- Google Fonts: Plus Jakarta Sans -->
@@ -37,7 +39,7 @@
                         jalanin: {
                             blue: '#0066FF',
                             deep: '#0A1F7A',
-                            navy: '#050814',
+                            navy: '#070E2E',
                             purple: '#7A3BFF',
                             cyan: '#00E6FF',
                             light: '#F8FAFF'
@@ -55,11 +57,12 @@
             --tech-purple: #7A3BFF;
             --cyan-glow: #00E6FF;
             --light-neutral: #F8FAFF;
-            --bg-dark: #050814;
+            --bg-dark: #070E2E;
         }
 
         body {
-            background-color: var(--bg-dark);
+            background: linear-gradient(160deg, #070E2E 0%, #091338 50%, #0B1742 100%);
+            background-attachment: fixed;
             color: var(--light-neutral);
             font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
@@ -89,77 +92,65 @@
             position: absolute;
             border-radius: 9999px;
             filter: blur(110px);
-            opacity: 0.35;
+            opacity: 0.48;
         }
 
         .orb-blue {
-            width: 48vw;
-            height: 48vw;
-            max-width: 640px;
-            max-height: 640px;
-            top: -12%;
-            left: -8%;
-            background: radial-gradient(circle, rgba(0, 102, 255, 0.55) 0%, rgba(10, 31, 122, 0.05) 70%);
+            width: 52vw;
+            height: 52vw;
+            max-width: 680px;
+            max-height: 680px;
+            top: -10%;
+            left: -6%;
+            background: radial-gradient(circle, rgba(0, 102, 255, 0.65) 0%, rgba(10, 31, 122, 0.1) 70%);
         }
 
         .orb-purple {
-            width: 44vw;
-            height: 44vw;
-            max-width: 580px;
-            max-height: 580px;
-            bottom: -10%;
-            right: -6%;
-            background: radial-gradient(circle, rgba(122, 59, 255, 0.45) 0%, rgba(10, 31, 122, 0.05) 70%);
+            width: 48vw;
+            height: 48vw;
+            max-width: 620px;
+            max-height: 620px;
+            bottom: -8%;
+            right: -5%;
+            background: radial-gradient(circle, rgba(122, 59, 255, 0.55) 0%, rgba(10, 31, 122, 0.1) 70%);
         }
 
         .orb-cyan {
-            width: 30vw;
-            height: 30vw;
-            max-width: 400px;
-            max-height: 400px;
-            top: 38%;
-            right: 22%;
-            background: radial-gradient(circle, rgba(0, 230, 255, 0.18) 0%, transparent 70%);
+            width: 34vw;
+            height: 34vw;
+            max-width: 440px;
+            max-height: 440px;
+            top: 32%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: radial-gradient(circle, rgba(0, 230, 255, 0.24) 0%, transparent 70%);
         }
 
         /* Apple-Inspired Liquid Glass & Translucent Surfaces */
         .nav-glass {
-            background: rgba(8, 13, 34, 0.62);
+            background: rgba(14, 24, 64, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: 0 12px 32px -10px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(130, 170, 255, 0.26);
+            box-shadow: 0 12px 32px -10px rgba(3, 8, 28, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.18);
         }
 
         .glass-card,
-        .liquid-glass {
-            background: linear-gradient(155deg, rgba(16, 25, 58, 0.42) 0%, rgba(8, 13, 32, 0.52) 100%);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.11);
-            box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.13);
+        .liquid-glass,
+        .ref-glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(140, 175, 255, 0.10) 100%) !important;
+            backdrop-filter: blur(20px) saturate(160%) !important;
+            -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+            border: 1px solid rgba(255, 255, 255, 0.28) !important;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.25) !important;
             transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
         }
 
-        .glass-card:hover {
-            border-color: rgba(0, 230, 255, 0.35);
-            box-shadow: 0 20px 44px -14px rgba(0, 102, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.2);
-            transform: translateY(-2px);
-        }
-
-        .ref-glass-card {
-            background: linear-gradient(165deg, rgba(22, 34, 78, 0.44) 0%, rgba(9, 14, 36, 0.56) 100%);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid rgba(255, 255, 255, 0.13);
-            box-shadow: 0 20px 45px -16px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-            transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
+        .glass-card:hover,
         .ref-glass-card:hover {
-            border-color: rgba(0, 230, 255, 0.42);
-            box-shadow: 0 24px 50px -16px rgba(0, 102, 255, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.25);
-            transform: translateY(-3px);
+            border-color: rgba(0, 230, 255, 0.5) !important;
+            box-shadow: 0 14px 40px 0 rgba(0, 102, 255, 0.32), inset 0 1px 0 0 rgba(255, 255, 255, 0.35) !important;
+            transform: translateY(-2px);
         }
 
         /* Brand Gradient Text & Buttons */
@@ -182,15 +173,15 @@
         }
 
         .btn-glass-pill {
-            background: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.14);
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(130, 170, 255, 0.28);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
             transition: all 0.25s ease;
         }
 
         .btn-glass-pill:hover {
-            background: rgba(0, 230, 255, 0.12);
-            border-color: rgba(0, 230, 255, 0.42);
+            background: rgba(0, 230, 255, 0.16);
+            border-color: rgba(0, 230, 255, 0.48);
             color: #FFFFFF;
         }
 
@@ -239,12 +230,9 @@
 
         /* Mobile Performance & Reduced Motion Optimization */
         @media (max-width: 768px) {
-            .glass-card,
-            .liquid-glass,
-            .ref-glass-card,
             .nav-glass {
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
             }
         }
 
@@ -406,7 +394,7 @@
 
             <!-- Main Hero Glass Card (Appears cleanly below the 100vh intro fold) -->
             <div style="margin-top: 3rem;" class="glass-card rounded-3xl p-7 sm:p-12 lg:p-14 text-center max-w-4xl mx-auto relative overflow-hidden">
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-jalanin-blue/25 blur-3xl pointer-events-none"></div>
+                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-[30rem] h-56 bg-gradient-to-r from-jalanin-blue/35 via-jalanin-cyan/25 to-jalanin-purple/35 blur-3xl pointer-events-none"></div>
                 <h2 class="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight mb-5">
                     Turn AI Possibilities Into Real Solutions.
                 </h2>
@@ -569,6 +557,173 @@
         </section>
 
         <!-- =========================================================
+             2. ABOUT US PAGE
+             ========================================================= -->
+        <section id="page-about" class="page-section space-y-12">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">About Us</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">Mitra Layanan Kreatif & Edukasi Kecerdasan Buatan</h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    <strong>JalaninAI</strong> hadir untuk menjembatani potensi teknologi kecerdasan buatan (AI) agar dapat diterapkan secara nyata, etis, dan mudah dipahami oleh individu, UMKM, kreator, maupun institusi.
+                </p>
+            </div>
+
+            <!-- Vision & Mission -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="ref-glass-card rounded-3xl p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-jalanin-cyan/10 border border-jalanin-cyan/30 flex items-center justify-center text-jalanin-cyan">
+                        <i data-lucide="eye" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-jalanin-cyan">Visi Kami</span>
+                    <h3 class="text-2xl font-bold text-white">Mendorong Adopsi AI yang Inklusif & Berdampak</h3>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                        Menjadi mitra utama dalam ekosistem AI kreatif dan literasi kecerdasan buatan di Indonesia yang memberdayakan setiap orang untuk berkarya lebih cepat, cerdas, dan relevan di era digital.
+                    </p>
+                </div>
+
+                <div class="ref-glass-card rounded-3xl p-8 space-y-4">
+                    <div class="w-12 h-12 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/35 flex items-center justify-center text-purple-300">
+                        <i data-lucide="target" class="w-6 h-6"></i>
+                    </div>
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider text-purple-300">Misi Kami</span>
+                    <ul class="space-y-2.5 text-sm sm:text-base text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                            <span>Menyediakan layanan kreatif & automasi berbasis AI yang terukur dan siap pakai bagi bisnis dan kreator.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                            <span>Menyelenggarakan program edukasi dan workshop praktis yang ramah bagi pemula tanpa latar belakang teknis.</span>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="check-circle-2" class="w-5 h-5 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                            <span>Membangun kolaborasi berkelanjutan bersama komunitas, sekolah, kampus, dan organisasi.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Core Values & Practical Learning Advantages -->
+            <div class="space-y-6">
+                <div>
+                    <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Nilai Utama & Pendekatan</span>
+                    <h3 class="text-2xl sm:text-3xl font-bold text-white mt-1">Mengapa Belajar & Berkolaborasi Bersama JalaninAI?</h3>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass-card rounded-3xl p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/35 flex items-center justify-center text-jalanin-cyan">
+                            <i data-lucide="lightbulb" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Praktis & Aplikatif</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">Fokus pada studi kasus nyata dan alur kerja langsung pakai, bukan sekadar teori rumit.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-jalanin-cyan/10 border border-jalanin-cyan/30 flex items-center justify-center text-jalanin-cyan">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Ramah Pemula</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">Bahasa penyampaian yang jelas dan terstruktur sehingga mudah diikuti oleh siapa saja.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/35 flex items-center justify-center text-purple-300">
+                            <i data-lucide="wand-2" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Kreativitas + Teknologi</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">Memadukan rasa estetika manusia dengan kecepatan serta presisi perangkat AI modern.</p>
+                    </div>
+                    <div class="glass-card rounded-3xl p-6 space-y-3">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400">
+                            <i data-lucide="shield-check" class="w-5 h-5"></i>
+                        </div>
+                        <h4 class="text-lg font-bold text-white">Adaptif & Terkini</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed">Materi dan metode selalu diperbarui mengikuti perkembangan ekosistem AI terbaru.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+                <div>
+                    <h4 class="text-xl sm:text-2xl font-bold text-white">Ingin Berdiskusi Mengenai Kolaborasi atau Kebutuhan Tim?</h4>
+                    <p class="text-sm text-slate-300 mt-1">Tim JalaninAI siap membantu merancang solusi atau kurikulum AI sesuai kebutuhan Anda.</p>
+                </div>
+                <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI,%20saya%20ingin%20berdiskusi%20mengenai%20layanan%20dan%20kolaborasi" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto btn-primary-gradient text-white font-semibold px-7 py-3.5 rounded-full inline-flex items-center justify-center gap-2 shrink-0">
+                    <span>Hubungi Tim Kami</span>
+                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. AI SERVICES PAGE
+             ========================================================= -->
+        <section id="page-services" class="page-section space-y-10">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">AI Services</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">Solusi Kreatif & Automasi Berbasis AI</h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Tingkatkan kualitas visual, kecepatan produksi konten, serta efisiensi operasional bisnis Anda bersama layanan unggulan JalaninAI.
+                </p>
+            </div>
+
+            <div id="services-catalog-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- =========================================================
+             4. AI EDUCATION PAGE
+             ========================================================= -->
+        <section id="page-education" class="page-section space-y-10">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">AI Education</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">Program Pelatihan & Kelas Praktis AI</h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Kurikulum terstruktur yang dirancang untuk membekali pemula, pelaku UMKM, profesional, dan komunitas dengan keterampilan AI siap pakai.
+                </p>
+            </div>
+
+            <div id="education-programs-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- =========================================================
+             5. EVENTS PAGE
+             ========================================================= -->
+        <section id="page-events" class="page-section space-y-10">
+            <div class="max-w-3xl space-y-4">
+                <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Events & Collaboration</span>
+                <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">Webinar, Bootcamp & Live Session</h2>
+                <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                    Ikuti sesi berbagi pengetahuan interaktif, live demo penggunaan AI, dan bootcamp intensif bersama mentor JalaninAI.
+                </p>
+            </div>
+
+            <div id="events-listing-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- =========================================================
+             6. PORTFOLIO PAGE
+             ========================================================= -->
+        <section id="page-portfolio" class="page-section space-y-10">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+                <div class="max-w-3xl space-y-4">
+                    <span class="text-xs font-semibold uppercase tracking-widest text-jalanin-cyan">Portfolio</span>
+                    <h2 class="text-3xl sm:text-5xl font-bold text-white leading-tight">Karya & Studi Kasus Proyek AI</h2>
+                    <p class="text-base sm:text-lg text-slate-300 leading-relaxed">
+                        Eksplorasi contoh hasil penerapan kecerdasan buatan untuk desain visual, produksi video kreatif, automasi alur kerja, dan kolaborasi merek.
+                    </p>
+                </div>
+
+                <!-- Interactive Portfolio Category Filter -->
+                <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter Kategori Portfolio">
+                    <button type="button" onclick="filterPortfolio('all')" data-pf-filter="all" class="pf-filter-btn btn-primary-gradient text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">Semua Karya</button>
+                    <button type="button" onclick="filterPortfolio('visual')" data-pf-filter="visual" class="pf-filter-btn btn-glass-pill text-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">Desain & Visual AI</button>
+                    <button type="button" onclick="filterPortfolio('video')" data-pf-filter="video" class="pf-filter-btn btn-glass-pill text-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">Video & Konten AI</button>
+                    <button type="button" onclick="filterPortfolio('automation')" data-pf-filter="automation" class="pf-filter-btn btn-glass-pill text-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full">Automasi & Studi Kasus</button>
+                </div>
+            </div>
+
+            <div id="portfolio-gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- =========================================================
              7. CONTACT PAGE
              ========================================================= -->
         <section id="page-contact" class="page-section space-y-10">
@@ -600,8 +755,8 @@
                 <!-- Official Instagram -->
                 <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/40 flex items-center justify-center text-purple-300">
-                            <i data-lucide="instagram" class="w-6 h-6"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/40 flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#E1306C" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                         </div>
                         <h3 class="text-xl font-bold text-white">Instagram</h3>
                         <p class="text-sm text-slate-300">Pembaruan edukasi, konten AI, dan informasi kegiatan.</p>
@@ -616,8 +771,8 @@
                 <!-- Official Facebook -->
                 <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
                     <div class="space-y-3">
-                        <div class="w-12 h-12 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/40 flex items-center justify-center text-blue-300">
-                            <i data-lucide="facebook" class="w-6 h-6"></i>
+                        <div class="w-12 h-12 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/40 flex items-center justify-center">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                         </div>
                         <h3 class="text-xl font-bold text-white">Facebook</h3>
                         <p class="text-sm text-slate-300">Komunitas dan informasi resmi JalaninAI.</p>
@@ -680,13 +835,13 @@
                         </li>
                         <li>
                             <a href="https://instagram.com/official.jalanin" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-jalanin-cyan transition-colors">
-                                <i data-lucide="instagram" class="w-4 h-4 text-purple-300 shrink-0"></i>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#E1306C" class="shrink-0" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
                                 <span>@official.jalanin</span>
                             </a>
                         </li>
                         <li>
                             <a href="https://facebook.com/search/top?q=Jalanin%20AI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-slate-300 hover:text-jalanin-cyan transition-colors">
-                                <i data-lucide="facebook" class="w-4 h-4 text-blue-300 shrink-0"></i>
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="#1877F2" class="shrink-0" aria-hidden="true"><path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/></svg>
                                 <span>Jalanin AI</span>
                             </a>
                         </li>
@@ -800,124 +955,214 @@
         const CMS_DATA = {
             services: [
                 {
-                    id: "srv-logo-visual",
-                    icon: "pen-tool",
-                    category: "Visual Identity",
-                    title: "AI-Assisted Logo & Visual Design",
-                    shortDesc: "Perancangan identitas visual dan konsep logo modern dengan eksplorasi kreatif berbantuan AI.",
-                    details: "Membantu pelaku usaha, kreator, maupun inisiatif baru merumuskan identitas visual yang selaras dengan karakter merek melalui kombinasi arahan desain manusia dan eksplorasi berbasis AI.",
+                    id: "srv-visual-video",
+                    icon: "clapperboard",
+                    category: "Visual & Video AI",
+                    title: "Pembuatan Konten Visual & Video AI",
+                    shortDesc: "Produksi gambar kampanye, ilustrasi produk, dan video promosi berbasis AI dengan visual sinematik.",
+                    details: "Membantu merek, kreator, dan bisnis menghasilkan aset visual serta video kreatif beresolusi tinggi secara lebih cepat dan hemat biaya produksi.",
                     deliverables: [
-                        "Eksplorasi konsep visual & arah gaya merek",
-                        "Penyusunan palet warna dan tipografi selaras",
-                        "Aset visual siap pakai untuk kebutuhan digital"
+                        "Key visual & materi promosi media sosial",
+                        "Video pendek kreatif & animasi konsep berbasis AI",
+                        "Konsistensi gaya visual sesuai karakter merek"
                     ],
-                    waTopic: "Logo & Branding"
+                    waTopic: "Pembuatan Konten Visual & Video AI"
                 },
                 {
-                    id: "srv-creative-content",
-                    icon: "clapperboard",
-                    category: "Content Production",
-                    title: "Creative Content Production",
-                    shortDesc: "Produksi aset konten visual dan materi komunikasi digital yang menarik dan konsisten.",
-                    details: "Mendukung kebutuhan produksi konten untuk media sosial, kampanye edukasi, dan materi presentasi bisnis secara lebih efisien tanpa mengorbankan kualitas estetika.",
+                    id: "srv-automation-chatbot",
+                    icon: "bot",
+                    category: "Business Automation",
+                    title: "Automasi Bisnis & Chatbot AI",
+                    shortDesc: "Otomatisasi alur kerja harian dan asisten layanan pelanggan cerdas berbasis AI untuk bisnis.",
+                    details: "Merancang sistem asisten virtual dan otomatisasi alur kerja untuk mempercepat respons pelanggan, pengolahan data, serta operasional tim.",
                     deliverables: [
-                        "Konsep visual konten & narasi kreatif",
-                        "Aset grafis dan materi kampanye digital",
-                        "Penyesuaian gaya komunikasi sesuai target audiens"
+                        "Setup chatbot AI untuk layanan informasi & FAQ",
+                        "Otomatisasi alur kerja administrasi & riset",
+                        "Panduan pengelolaan sistem untuk tim internal"
                     ],
-                    waTopic: "Creative Content"
+                    waTopic: "Automasi Bisnis & Chatbot AI"
+                },
+                {
+                    id: "srv-branding-copywriting",
+                    icon: "pen-tool",
+                    category: "Branding & Copywriting",
+                    title: "Desain Branding & Copywriting AI",
+                    shortDesc: "Perancangan identitas logo, palet merek, serta naskah pemasaran persuasif berbantuan AI.",
+                    details: "Menggabungkan arahan desain profesional dengan eksplorasi AI untuk membangun identitas merek yang kuat dan pesan komunikasi yang tepat sasaran.",
+                    deliverables: [
+                        "Konsep logo & panduan identitas visual dasar",
+                        "Copywriting kampanye, landing page, dan media sosial",
+                        "Template prompt branding yang konsisten"
+                    ],
+                    waTopic: "Desain Branding & Copywriting AI"
                 },
                 {
                     id: "srv-ai-optimization",
                     icon: "cpu",
-                    category: "Workflow & Productivity",
-                    title: "AI-Powered Optimization",
-                    shortDesc: "Optimalisasi alur kerja kreatif dan operasional harian menggunakan perangkat AI yang tepat.",
-                    details: "Pendampingan dalam memilih dan menerapkan alur kerja berbasis AI untuk mempercepat riset, penyusunan materi, serta efisiensi tim kecil maupun bisnis berkembang.",
+                    category: "Workflow Optimization",
+                    title: "AI-Powered Workflow & Konsultasi Khusus",
+                    shortDesc: "Pendampingan integrasi perangkat AI yang disesuaikan dengan kebutuhan spesifik tim atau proyek Anda.",
+                    details: "Sesi pemetaan kebutuhan dan implementasi bertahap agar tim Anda dapat memanfaatkan teknologi AI secara optimal dan terukur.",
                     deliverables: [
-                        "Pemetaan kebutuhan alur kerja berbasis AI",
-                        "Rekomendasi perangkat dan panduan penggunaan praktis",
-                        "Penyusunan template prompt terstruktur"
+                        "Audit & pemetaan alur kerja digital",
+                        "Kurasi tools AI paling relevan untuk bisnis",
+                        "Pendampingan implementasi bertahap"
                     ],
-                    waTopic: "AI Optimization"
-                },
-                {
-                    id: "srv-custom-solutions",
-                    icon: "sparkles",
-                    category: "Tailored Solutions",
-                    title: "Other AI Solutions & Services",
-                    shortDesc: "Eksplorasi solusi berbasis kecerdasan buatan yang disesuaikan dengan kebutuhan spesifik Anda.",
-                    details: "Konsultasi terbuka untuk kebutuhan proyek khusus yang memadukan kreativitas, komunikasi digital, dan pemanfaatan perangkat AI modern.",
-                    deliverables: [
-                        "Sesi diskusi pemetaan kebutuhan proyek",
-                        "Perancangan solusi berbasis kebutuhan nyata",
-                        "Dukungan implementasi bertahap"
-                    ],
-                    waTopic: "Konsultasi Lainnya"
+                    waTopic: "AI-Powered Workflow & Konsultasi Khusus"
                 }
             ],
             educationPrograms: [
                 {
-                    id: "edu-workshop",
-                    icon: "laptop",
-                    badge: "Practical Session",
-                    title: "AI Workshops",
-                    desc: "Sesi praktik terarah untuk mengenal dan menggunakan perangkat AI dalam pekerjaan kreatif maupun produktivitas harian.",
-                    audience: "Umum, Kreator, Pelaku Usaha, Profesional"
+                    id: "edu-beginner",
+                    icon: "sparkles",
+                    badge: "Level Pemula",
+                    title: "Kelas AI untuk Pemula",
+                    desc: "Pengenalan menyeluruh cara kerja kecerdasan buatan dan praktik langsung menggunakan tools AI populer untuk produktivitas harian.",
+                    materi: [
+                        "Dasar Generative AI & cara berinteraksi dengan AI",
+                        "Praktik menulis, merangkum, dan riset cepat",
+                        "Pembuatan gambar & presentasi instan untuk pemula"
+                    ],
+                    audience: "Pelajar, Mahasiswa, Umum, Pemula"
                 },
                 {
-                    id: "edu-practical-training",
-                    icon: "layers",
-                    badge: "Hands-On Training",
-                    title: "Practical AI Training",
-                    desc: "Pelatihan bertahap dari pemahaman dasar hingga penerapan studi kasus nyata yang ramah bagi pemula.",
-                    audience: "Tim Kerja, Mahasiswa, Profesional"
+                    id: "edu-business-umkm",
+                    icon: "briefcase",
+                    badge: "Bisnis & UMKM",
+                    title: "Workshop AI untuk Bisnis & UMKM",
+                    desc: "Strategi praktis memanfaatkan AI untuk pemasaran digital, pembuatan konten produk, dan efisiensi operasional usaha.",
+                    materi: [
+                        "Produksi foto produk & konten promosi berbasis AI",
+                        "Penyusunan kalender konten & copywriting penjualan",
+                        "Otomatisasi layanan pelanggan & alur kerja usaha"
+                    ],
+                    audience: "Pelaku UMKM, Pemilik Bisnis, Tim Marketing"
                 },
                 {
-                    id: "edu-genai",
-                    icon: "brain-circuit",
-                    badge: "Core Literacy",
-                    title: "Generative AI Education",
-                    desc: "Pemahaman menyeluruh mengenai cara kerja Generative AI, teknik prompting yang efektif, serta etika penggunaannya.",
-                    audience: "Pelajar, Mahasiswa, Masyarakat Umum"
+                    id: "edu-prompt-engineering",
+                    icon: "terminal",
+                    badge: "Intensive Class",
+                    title: "Intensive Prompt Engineering",
+                    desc: "Pelatihan mendalam menyusun instruksi (prompt) terstruktur untuk menghasilkan output teks, visual, dan ideasi yang presisi.",
+                    materi: [
+                        "Kerangka kerja Prompt Engineering terstruktur",
+                        "Teknik iterasi & kontrol gaya visual pada AI",
+                        "Membangun library prompt siap pakai untuk tim"
+                    ],
+                    audience: "Kreator Konten, Profesional, Desainer"
                 },
                 {
                     id: "edu-collaboration",
                     icon: "building-2",
-                    badge: "Partnership",
-                    title: "Institutional & Community Programs",
-                    desc: "Program kolaborasi edukasi AI yang dirancang bersama sekolah, universitas, komunitas, dan organisasi.",
-                    audience: "Sekolah, Kampus, Komunitas, Organisasi"
+                    badge: "In-House & Institusi",
+                    title: "Program Edukasi Sekolah, Kampus & Komunitas",
+                    desc: "Kurikulum pelatihan kustom yang diselenggarakan bersama institusi pendidikan, komunitas, maupun perusahaan.",
+                    materi: [
+                        "Materi disesuaikan kebutuhan peserta & instansi",
+                        "Sesi praktik langsung dipandu mentor JalaninAI",
+                        "Sertifikat keikutsertaan & modul pembelajaran"
+                    ],
+                    audience: "Sekolah, Universitas, Komunitas, Korporasi"
                 }
             ],
             events: [
                 {
-                    id: "evt-sample-01",
-                    isSample: true,
-                    title: "[Sample] Pengenalan Praktis Generative AI untuk Pemula",
-                    date: "Jadwal Diumumkan Segera (Sample)",
-                    format: "Online Interactive Session",
+                    id: "evt-webinar-01",
+                    title: "Webinar: Mulai Produktif & Kreatif dengan Generative AI",
+                    date: "Sabtu, 14 Desember 2026 • 10.00 WIB",
+                    format: "Live Webinar via Zoom",
                     pricing: "Gratis (Free)",
-                    status: "Segera Dibuka",
+                    status: "Pendaftaran Dibuka",
                     organizer: "JalaninAI Education Team",
-                    partners: "Terbuka untuk Kolaborasi Komunitas",
-                    deadline: "Menyesuaikan jadwal resmi",
-                    tallyPlaceholder: "https://tally.so (Integrasi Formulir Pendaftaran Fase 2)",
-                    description: "Contoh tampilan detail agenda edukasi JalaninAI. Sesi ini dirancang untuk memperkenalkan dasar penggunaan Generative AI secara praktis bagi peserta yang baru memulai."
+                    partners: "Komunitas Digital Indonesia",
+                    deadline: "13 Desember 2026",
+                    description: "Sesi pengenalan praktis bagi pemula untuk memahami cara memanfaatkan perangkat AI dalam pekerjaan sehari-hari, pembuatan ide, dan produksi konten visual."
                 },
                 {
-                    id: "evt-sample-02",
-                    isSample: true,
-                    title: "[Sample] Workshop Optimasi Konten Kreatif dengan AI",
-                    date: "Jadwal Diumumkan Segera (Sample)",
-                    format: "Hybrid / Workshop",
-                    pricing: "Berbayar (Paid)",
-                    status: "Segera Dibuka",
+                    id: "evt-bootcamp-02",
+                    title: "Mini Bootcamp: AI Content & Branding Accelerator untuk UMKM",
+                    date: "Sabtu–Minggu, 21–22 Desember 2026 • 13.00 WIB",
+                    format: "Interactive Live Bootcamp",
+                    pricing: "Berbayar (Kuota Terbatas)",
+                    status: "Early Bird",
                     organizer: "JalaninAI",
-                    partners: "Mitra Kolaborasi (Dikelola via CMS)",
-                    deadline: "Menyesuaikan jadwal resmi",
-                    tallyPlaceholder: "https://tally.so (Integrasi Formulir Pendaftaran Fase 2)",
-                    description: "Contoh tampilan detail workshop praktis bagi kreator dan pelaku usaha untuk menyusun alur produksi konten visual dan ideasi secara lebih terstruktur."
+                    partners: "Mitra Inkubator Bisnis",
+                    deadline: "19 Desember 2026",
+                    description: "Bootcamp praktik intensif dua hari untuk merancang identitas visual merek, foto katalog produk, serta copywriting kampanye menggunakan AI."
+                },
+                {
+                    id: "evt-live-03",
+                    title: "Live Session: Bedah Alur Kerja Prompt Engineering & Automasi",
+                    date: "Rabu, 8 Januari 2027 • 19.30 WIB",
+                    format: "Online Live Demo & Q&A",
+                    pricing: "Gratis (Free)",
+                    status: "Segera Hadir",
+                    organizer: "JalaninAI Lab",
+                    partners: "Terbuka untuk Umum",
+                    deadline: "7 Januari 2027",
+                    description: "Sesi demonstrasi langsung menyusun prompt terstruktur dan menghubungkan alur kerja AI untuk mempercepat riset serta penyusunan materi kreatif."
+                }
+            ],
+            portfolio: [
+                {
+                    id: "pf-01",
+                    category: "visual",
+                    categoryLabel: "Desain & Visual AI",
+                    title: "Identitas Visual & Kampanye Produk Kopi Nusantara",
+                    client: "Kopi Senja Roastery",
+                    summary: "Eksplorasi konsep kemasan, key visual media sosial, dan mockup produk fotorealistik menggunakan alur kerja desain berbasis AI.",
+                    metrics: "Efisiensi waktu produksi visual hingga 65%",
+                    tools: ["Generative Visual", "Brand Direction", "Retouching"]
+                },
+                {
+                    id: "pf-02",
+                    category: "video",
+                    categoryLabel: "Video & Konten AI",
+                    title: "Serial Video Promosi & Motion Reels Merek Fashion Lokal",
+                    client: "NusaWear Studio",
+                    summary: "Produksi rangkaian video pendek vertikal dan animasi visual untuk peluncuran koleksi musiman di Instagram & TikTok.",
+                    metrics: "Peningkatan engagement konten organik 2.4x",
+                    tools: ["AI Video Generation", "Storyboard AI", "Audio Sync"]
+                },
+                {
+                    id: "pf-03",
+                    category: "automation",
+                    categoryLabel: "Automasi & Studi Kasus",
+                    title: "Asisten Chatbot AI & Otomatisasi FAQ Layanan Edukasi",
+                    client: "Akademi Kreatif Digital",
+                    summary: "Implementasi asisten virtual berbasis AI untuk menjawab pertanyaan calon peserta, informasi jadwal kelas, dan panduan pendaftaran otomatis.",
+                    metrics: "Waktu respons pertanyaan turun di bawah 10 detik",
+                    tools: ["AI Knowledge Base", "Workflow Automation", "WhatsApp Integration"]
+                },
+                {
+                    id: "pf-04",
+                    category: "visual",
+                    categoryLabel: "Desain & Visual AI",
+                    title: "Rebranding Logo & Sistem Ilustrasi Event Teknologi",
+                    client: "TechSummit Campus",
+                    summary: "Perancangan konsep logo futuristik, elemen grafis panggung, dan aset publikasi digital dengan karakter visual modern.",
+                    metrics: "12+ variasi aset siap cetak & digital dalam 3 hari",
+                    tools: ["AI Concepting", "Vector Refinement", "Visual System"]
+                },
+                {
+                    id: "pf-05",
+                    category: "video",
+                    categoryLabel: "Video & Konten AI",
+                    title: "Video Explainer Edukasi Literasi AI untuk Pelajar",
+                    client: "Program Kolaborasi Sekolah",
+                    summary: "Pembuatan video edukasi visual interaktif yang menjelaskan konsep kecerdasan buatan dengan ilustrasi menarik dan narasi ramah pelajar.",
+                    metrics: "Digunakan dalam 8 sesi workshop sekolah",
+                    tools: ["AI Storytelling", "Visual Narration", "Motion Editing"]
+                },
+                {
+                    id: "pf-06",
+                    category: "automation",
+                    categoryLabel: "Automasi & Studi Kasus",
+                    title: "Sistem Pembuatan Konten & Copywriting Terstruktur Tim UMKM",
+                    client: "Kriya Nusantara Collective",
+                    summary: "Penyusunan library prompt khusus dan template alur kerja produksi katalog serta deskripsi produk untuk 15 pelaku UMKM.",
+                    metrics: "Kapasitas produksi konten mingguan meningkat 3x",
+                    tools: ["Prompt Engineering", "Content Pipeline", "Team Training"]
                 }
             ]
         };
@@ -1027,14 +1272,22 @@
                             </div>
                             <h3 class="text-xl sm:text-2xl font-bold text-white">${srv.title}</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">${srv.details}</p>
+                            <ul class="space-y-2 pt-1 text-xs sm:text-sm text-slate-300">
+                                ${srv.deliverables.map(item => `
+                                    <li class="flex items-start gap-2">
+                                        <i data-lucide="check" class="w-4 h-4 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                                        <span>${item}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
                         </div>
                         <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-3">
-                            <button type="button" onclick="openServiceDetail('${srv.id}')" class="btn-glass-pill flex-1 py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
-                                <span>Lihat Rincian</span>
-                            </button>
-                            <button type="button" onclick="openWhatsAppTopic('${srv.waTopic}')" class="btn-primary-gradient flex-1 py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
-                                <span>Konsultasi</span>
+                            <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI,%20saya%20ingin%20memesan%20layanan%20AI" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient flex-1 py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Pesan Layanan</span>
                                 <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
+                            <button type="button" onclick="openServiceDetail('${srv.id}')" class="btn-glass-pill py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Detail</span>
                             </button>
                         </div>
                     </div>
@@ -1045,26 +1298,43 @@
             const eduEl = document.getElementById('education-programs-grid');
             if (eduEl) {
                 eduEl.innerHTML = CMS_DATA.educationPrograms.map(prog => `
-                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
-                        <div class="space-y-3">
+                    <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
                             <div class="flex items-center justify-between">
                                 <div class="w-11 h-11 rounded-2xl bg-jalanin-purple/15 border border-jalanin-purple/35 flex items-center justify-center text-purple-300">
                                     <i data-lucide="${prog.icon}" class="w-5 h-5"></i>
                                 </div>
                                 <span class="text-xs font-semibold px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/25 text-jalanin-cyan">${prog.badge}</span>
                             </div>
-                            <h3 class="text-xl font-bold text-white">${prog.title}</h3>
+                            <h3 class="text-xl sm:text-2xl font-bold text-white">${prog.title}</h3>
                             <p class="text-sm text-slate-300 leading-relaxed">${prog.desc}</p>
+                            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                                <span class="text-xs font-semibold uppercase tracking-wider text-jalanin-cyan block">Materi Utama:</span>
+                                <ul class="space-y-1.5 text-xs sm:text-sm text-slate-300">
+                                    ${(prog.materi || []).map(m => `
+                                        <li class="flex items-start gap-2">
+                                            <i data-lucide="check" class="w-4 h-4 text-jalanin-cyan shrink-0 mt-0.5"></i>
+                                            <span>${m}</span>
+                                        </li>
+                                    `).join('')}
+                                </ul>
+                            </div>
                         </div>
-                        <div class="pt-4 border-t border-white/10 flex items-center justify-between gap-2 text-xs text-slate-400">
-                            <span>Target: <strong class="text-slate-200">${prog.audience}</strong></span>
+                        <div class="pt-4 border-t border-white/10 space-y-3">
+                            <p class="text-xs text-slate-400">Peserta: <strong class="text-slate-200">${prog.audience}</strong></p>
+                            <a href="https://wa.me/6285328515304?text=Halo%20JalaninAI,%20saya%20ingin%20mendaftar%20program%20edukasi%20AI" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient w-full py-3 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                                <span>Daftar Kelas</span>
+                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                            </a>
                         </div>
                     </div>
                 `).join('');
             }
 
             // 4. Events (Home Preview + Full Events Page)
-            const renderEventCard = (evt) => `
+            const renderEventCard = (evt) => {
+                const reserveMsg = encodeURIComponent(`Halo JalaninAI, saya ingin reservasi kursi untuk acara "${evt.title}"`);
+                return `
                 <div class="glass-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
                     <div class="space-y-3">
                         <div class="flex flex-wrap items-center gap-2">
@@ -1072,23 +1342,28 @@
                             <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${evt.status}</span>
                         </div>
                         <h4 class="text-xl font-bold text-white">${evt.title}</h4>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${evt.description}</p>
                         <div class="space-y-1.5 text-xs sm:text-sm text-slate-300 pt-1">
                             <p class="flex items-center gap-2"><i data-lucide="calendar" class="w-4 h-4 text-jalanin-cyan shrink-0"></i><span>${evt.date}</span></p>
                             <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-4 h-4 text-jalanin-cyan shrink-0"></i><span>${evt.format}</span></p>
                         </div>
                     </div>
-                    <div class="pt-4 border-t border-white/10">
-                        <button type="button" onclick="openEventDetail('${evt.id}')" class="btn-glass-pill w-full py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
-                            <span>View Details</span>
-                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    <div class="pt-4 border-t border-white/10 flex flex-col sm:flex-row gap-2.5">
+                        <a href="https://wa.me/6285328515304?text=${reserveMsg}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient flex-1 py-2.5 px-5 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-2">
+                            <span>Reservasi Kursi</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" onclick="openEventDetail('${evt.id}')" class="btn-glass-pill py-2.5 px-4 rounded-full text-sm font-semibold text-white inline-flex items-center justify-center gap-1.5">
+                            <span>Detail</span>
                         </button>
                     </div>
                 </div>
             `;
+            };
 
             const homeEventsEl = document.getElementById('home-events-preview');
             if (homeEventsEl) {
-                homeEventsEl.innerHTML = CMS_DATA.events.map(renderEventCard).join('');
+                homeEventsEl.innerHTML = CMS_DATA.events.slice(0, 2).map(renderEventCard).join('');
             }
 
             const eventsListingEl = document.getElementById('events-listing-grid');
@@ -1096,7 +1371,10 @@
                 eventsListingEl.innerHTML = CMS_DATA.events.map(renderEventCard).join('');
             }
 
-            // 5. WhatsApp Topics Checkboxes
+            // 5. Portfolio Gallery
+            renderPortfolio('all');
+
+            // 6. WhatsApp Topics Checkboxes
             const waTopicsEl = document.getElementById('wa-topics-list');
             if (waTopicsEl) {
                 waTopicsEl.innerHTML = SITE_CONFIG.whatsapp.topics.map((topic, idx) => `
@@ -1109,20 +1387,99 @@
         }
 
         /* =========================================================
-           REUSABLE DETAIL MODALS (Services & Events)
+           PORTFOLIO GALLERY & INTERACTIVE FILTER
            ========================================================= */
+        function renderPortfolio(category) {
+            const grid = document.getElementById('portfolio-gallery-grid');
+            if (!grid) return;
+
+            const items = category === 'all'
+                ? CMS_DATA.portfolio
+                : CMS_DATA.portfolio.filter(item => item.category === category);
+
+            grid.innerHTML = items.map(item => `
+                <div class="ref-glass-card rounded-3xl p-7 flex flex-col justify-between space-y-5">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${item.categoryLabel}</span>
+                            <span class="text-xs text-slate-400">${item.client}</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-white leading-snug">${item.title}</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed">${item.summary}</p>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 text-xs text-jalanin-cyan font-medium flex items-center gap-2">
+                            <i data-lucide="trending-up" class="w-4 h-4 shrink-0"></i>
+                            <span>${item.metrics}</span>
+                        </div>
+                    </div>
+                    <div class="pt-4 border-t border-white/10 space-y-3">
+                        <div class="flex flex-wrap gap-1.5">
+                            ${item.tools.map(t => `<span class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-slate-300">${t}</span>`).join('')}
+                        </div>
+                        <button type="button" onclick="openPortfolioDetail('${item.id}')" class="btn-glass-pill w-full py-2.5 px-4 rounded-full text-xs font-semibold text-white inline-flex items-center justify-center gap-1.5">
+                            <span>Lihat Studi Kasus</span>
+                            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            if (window.lucide) window.lucide.createIcons();
+        }
+
+        function filterPortfolio(category) {
+            document.querySelectorAll('.pf-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('data-pf-filter') === category;
+                btn.classList.toggle('btn-primary-gradient', isActive);
+                btn.classList.toggle('text-white', isActive);
+                btn.classList.toggle('btn-glass-pill', !isActive);
+                btn.classList.toggle('text-slate-200', !isActive);
+            });
+            renderPortfolio(category);
+        }
+
+        function openPortfolioDetail(portfolioId) {
+            const item = CMS_DATA.portfolio.find(p => p.id === portfolioId);
+            if (!item) return;
+
+            const waText = encodeURIComponent(`Halo JalaninAI, saya tertarik membuat proyek serupa "${item.title}"`);
+            const modalBody = document.getElementById('modal-body');
+            modalBody.innerHTML = `
+                <div class="space-y-4">
+                    <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${item.categoryLabel}</span>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white pr-8">${item.title}</h3>
+                    <p class="text-xs font-semibold text-slate-400">Klien / Konteks: <span class="text-slate-200">${item.client}</span></p>
+                    <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${item.summary}</p>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-jalanin-cyan block">Dampak & Hasil</span>
+                        <p class="text-sm font-semibold text-white">${item.metrics}</p>
+                    </div>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                        <a href="https://wa.me/6285328515304?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                            <span>Diskusikan Proyek Serupa</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
+                        <button type="button" onclick="closeModal()" class="btn-glass-pill text-white font-semibold py-3 px-6 rounded-full text-sm">
+                            Tutup
+                        </button>
+                    </div>
+                </div>
+            `;
+            showModal();
+        }
+
         function openServiceDetail(serviceId) {
             const srv = CMS_DATA.services.find(s => s.id === serviceId);
             if (!srv) return;
 
+            const waText = encodeURIComponent(`Halo JalaninAI, saya ingin memesan layanan "${srv.title}"`);
             const modalBody = document.getElementById('modal-body');
             modalBody.innerHTML = `
                 <div class="space-y-4">
                     <span class="inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 rounded-full bg-jalanin-cyan/10 border border-jalanin-cyan/30 text-jalanin-cyan">${srv.category}</span>
-                    <h3 id="modal-title" class="text-2xl sm:text-3xl font-bold text-white pr-8">${srv.title}</h3>
+                    <h3 id="modal-title" class="text-2xl font-bold text-white pr-8">${srv.title}</h3>
                     <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${srv.details}</p>
-                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
-                        <h4 class="text-sm font-bold text-white">Cakupan Layanan:</h4>
+                    <div class="p-4 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                        <span class="text-xs font-semibold uppercase tracking-wider text-jalanin-cyan block">Deliverables & Manfaat:</span>
                         <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
                             ${srv.deliverables.map(item => `
                                 <li class="flex items-start gap-2">
@@ -1133,10 +1490,10 @@
                         </ul>
                     </div>
                     <div class="pt-3 flex flex-col sm:flex-row gap-3">
-                        <button type="button" onclick="openWhatsAppTopic('${srv.waTopic}')" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
-                            <span>Konsultasi Layanan Ini</span>
+                        <a href="https://wa.me/6285328515304?text=${waText}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                            <span>Pesan Layanan</span>
                             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                        </button>
+                        </a>
                         <button type="button" onclick="closeModal()" class="btn-glass-pill text-white font-semibold py-3 px-6 rounded-full text-sm">
                             Tutup
                         </button>
@@ -1150,6 +1507,7 @@
             const evt = CMS_DATA.events.find(e => e.id === eventId);
             if (!evt) return;
 
+            const reserveMsg = encodeURIComponent(`Halo JalaninAI, saya ingin reservasi kursi untuk acara "${evt.title}"`);
             const modalBody = document.getElementById('modal-body');
             modalBody.innerHTML = `
                 <div class="space-y-4">
@@ -1181,13 +1539,11 @@
                             <strong class="text-white">${evt.deadline}</strong>
                         </div>
                     </div>
-                    <div id="tally-notice" class="p-3.5 rounded-2xl bg-jalanin-blue/15 border border-jalanin-blue/35 text-xs text-blue-200 leading-relaxed">
-                        <strong>Catatan Integrasi Fase 2:</strong> Pendaftaran event akan terhubung langsung dengan formulir resmi <strong>Tally</strong> saat peluncuran produksi Astro + Sanity CMS.
-                    </div>
                     <div class="pt-2 flex flex-col sm:flex-row gap-3">
-                        <button type="button" onclick="document.getElementById('tally-notice').classList.add('ring-2', 'ring-jalanin-cyan')" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
-                            <span>Daftar Event (Tally Integration)</span>
-                        </button>
+                        <a href="https://wa.me/6285328515304?text=${reserveMsg}" target="_blank" rel="noopener noreferrer" class="btn-primary-gradient text-white font-semibold py-3 px-6 rounded-full text-sm inline-flex items-center justify-center gap-2">
+                            <span>Reservasi Kursi via WhatsApp</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </a>
                         <button type="button" onclick="closeModal()" class="btn-glass-pill text-white font-semibold py-3 px-6 rounded-full text-sm">
                             Tutup
                         </button>
